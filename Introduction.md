@@ -5,7 +5,7 @@ We were writing a program that needed to display a GUI on multiple screens. But 
 supported multi-screen or multi-GPU setups. Patching a library to make it work with such setups was not
 an option: It required making changes to the architecture (in other words, effectively rewriting the library).
 
-So we realized we needed to create our own library. So, we started collecting ideas and discussing
+We realized we needed to create our own library. So, we started collecting ideas and discussing
 the architecture. With a few thousand lines of code pushed to the codebase, the library core was created.
 
 ### Differences from other libraries
