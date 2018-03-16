@@ -89,7 +89,7 @@ local document = wmain:addDocument {
       test = myprogram.TestProperty
     },
     stream = io.open("/usr/share/my-program/style.wsf", "r")
-  }
+  }:stripContext()
 }
 ```
 
