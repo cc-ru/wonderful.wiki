@@ -1,16 +1,16 @@
 # Styles
 ## The style engine
-The style engine makes it easy to update the appearance of elements without
-having to update the code. You can set properties for a group of elements, and
-even switch between stylesheets on-the-fly.
+The style engine makes it easy to set component properties. You can do this for
+a group of elements, and even switch between stylesheets on-the-fly. And you
+don't need to hold references to all targeted elements in order to do this.
 
-Keep in mind that style parsing is memory-intensive, and you may get out of
-memory errors on low-end setups.
+Keep in mind that style parsing is memory-intensive, and you may get
+out-of-memory errors on low-end setups.
 
-By default, a document creates a blank stylesheet. Obsiously, you can set your
+By default, a `Document` creates a blank stylesheet. Obsiously, you can set your
 own one. The `wonderful.Wonderful:addDocument` method accepts the `style`
-keyword argument, which can be a string, a stream, or a position-aware text
-buffer.
+named argument, which can be a string, a stream, or a position-aware text
+buffer (defined in `wonderful.style.buffer`).
 
 ```lua
 local wmain = Wonderful()
@@ -23,16 +23,17 @@ local document = wmain:addDocument {
 
 If you pass a stream, it'll be closed automatically.
 
-More control can be achieved by using a style instance. The `wonderful.style`
-module exports two similar classes: `Style` and `WonderfulStyle`. The latter is
-a `Style` subclass that adds the built-in properties and selectors (we'll talk
-about them later). So use it unless you need to go crazy.
+You can get more control over the parsing options by using a style instance.
+The `wonderful.style` module exports two similar classes: `Style` and
+`WonderfulStyle`. The latter is a `Style` subclass that adds the built-in
+properties and selectors (we'll talk about them later). Unless you want to
+replace the built-in properties and selectors completely, use `WonderfulStyle`.
 
 There are two ways of constructing an instance: building and initializing.
 
-Building means that you set options by chaining methods, like `addTypes`,
-`addVars`, etc. Load the stylesheet after you're done setting parsing options,
-using one of the `parse` functions (`parseFromString`, `parseFromStream`, and
+Building means that you set options by chaining methods, e.g., `addTypes`,
+`addVars`, etc. Load the stylesheet when you're done setting parsing options,
+using one of the `parse` methods (`parseFromString`, `parseFromStream`, and
 others).
 
 ```lua
@@ -50,8 +51,8 @@ local style = wstyle.WonderfulStyle():addTypes({
 
 It's worth noting that `parseFromStream` automatically closes the passed stream.
 
-The same can be achieved with the initializer way: You pass the options as
-keyword arguments to the constructor.
+The same instance can be created by setting parsing options when instanciating:
+You pass them to the constructor as named arguments.
 
 ```lua
 local wstyle = require("wonderful.style")
@@ -75,8 +76,8 @@ types, and so on) by default. It allows the instance to be imported in other
 stylesheets, but it also consumes quite a lot of memory. To strip the context
 information, use `stripContext` method.
 
-You can make the document use the instance by passing it as the `style` keyword
-argument, just like you do with strings and streams.
+You can make the document use the instance by setting the `style` named
+argument.
 
 ```lua
 local wmain = Wonderful()
