@@ -1,6 +1,6 @@
 # Buffer
-As written on the [Home]() page, the wonderful library doesn't write to screen
-directly—instead, it puts all operations in a buffer. When the buffer is
+As written on the [Home](Home) page, the wonderful library doesn't write to
+screen directly—instead, it puts all operations in a buffer. When the buffer is
 flushed afterwards, appropriate GPU instructions are compiled to render more
 efficiently.
 
